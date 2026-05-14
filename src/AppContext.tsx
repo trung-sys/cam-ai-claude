@@ -11,7 +11,6 @@ interface Photo {
 interface AppState {
   sensitivity: number;
   captureDelay: number;
-  faceMode: boolean;
   filterMode: boolean;
   activeFilter: Filter;
   photos: Photo[];
@@ -36,7 +35,6 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const [state, setState] = useState<Omit<AppState, 'addPhoto' | 'deletePhoto' | 'updateState'>>({
     sensitivity: 0.75,
     captureDelay: 3,
-    faceMode: true,
     filterMode: false,
     activeFilter: FILTERS[0],
     photos: JSON.parse(localStorage.getItem('gesturecam_photos') || '[]'),
